@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:AppExamenFinal"
+    x:Class="AppExamenFinal.AgregarEstudiantePage">
+
+    <ContentPage.Content>
+        <ScrollView>
+            <VerticalStackLayout Padding="25" Spacing="20">
+
+                <Label Text="Agregar Estudiante"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center" />
+
+                <Frame BackgroundColor="#FFFFFF"
+                       CornerRadius="22"
+                       Padding="20"
+                       HasShadow="True">
+
+                    <VerticalStackLayout Spacing="16">
+
+                        <!-- Nombre -->
+                        <VerticalStackLayout>
+                            <Label Text="Nombre del estudiante"
+                                   FontSize="14"
+                                   TextColor="#444" />
+                            <Entry Placeholder="Ej: Juan Pérez"
+                                   Text="{Binding Nombre}" />
+                        </VerticalStackLayout>
+
+                        <!-- Carrera -->
+                        <VerticalStackLayout>
+                            <Label Text="Carrera"
+                                   FontSize="14"
+                                   TextColor="#444" />
+                            <Entry Placeholder="Ej: Ingeniería en Software"
+                                   Text="{Binding Carrera}" />
+                        </VerticalStackLayout>
+
+                        <!-- Edad -->
+                        <VerticalStackLayout>
+                            <Label Text="Edad"
+                                   FontSize="14"
+                                   TextColor="#444" />
+                            <Entry Placeholder="Ej: 20"
+                                   Keyboard="Numeric"
+                                   Text="{Binding Edad}" />
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Botón Guardar -->
+                <Button Text="Guardar Estudiante"
+                        Command="{Binding GuardarCommand}"
+                        HeightRequest="55"
+                        FontSize="18"
+                        BackgroundColor="#2563EB"
+                        TextColor="White"
+                        CornerRadius="14" />
+
+                <!-- Botón Cancelar -->
+                <Button Text="Cancelar"
+                        Command="{Binding CancelarCommand}"
+                        HeightRequest="50"
+                        BackgroundColor="LightGray"
+                        TextColor="#222"
+                        CornerRadius="14" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>
+

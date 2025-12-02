@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="AppExamenFinal.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:AppExamenFinal.ViewModels">
+    <VerticalStackLayout Padding="20">
+        <Label FontSize="26" Text="Lista de Estudiantes" />
+        <CollectionView
+            Margin="10"
+            ItemsSource="{Binding Students}"
+            SelectionMode="None">
+
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout ItemSpacing="12" Orientation="Vertical" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame
+                        Padding="15"
+                        BackgroundColor="White"
+                        BorderColor="#D0D0D0"
+                        CornerRadius="18"
+                        HasShadow="True">
+
+                        <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto, Auto">
+
+                            <!--  Nombre  -->
+                            <Label
+                                Grid.Row="0"
+                                Grid.Column="0"
+                                FontAttributes="Bold"
+                                FontSize="20"
+                                Text="Rafael Mata" />
+
+                            <!--  Carrera  -->
+                            <Label
+                                Grid.Row="1"
+                                Grid.Column="0"
+                                Margin="0,4,0,0"
+                                FontSize="16"
+                                Text="Software Enginner"
+                                TextColor="#555" />
+
+                            <!--  Edad  -->
+                            <Label
+                                Grid.Row="2"
+                                Grid.Column="0"
+                                Margin="0,6,0,0"
+                                FontSize="14"
+                                Text="26 años"
+                                TextColor="#777" />
+
+                        </Grid>
+
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+        <Button Command="{Binding IrAgregarCommand}" Text="Agregar Estudiante" />
+    </VerticalStackLayout>
+</ContentPage>
